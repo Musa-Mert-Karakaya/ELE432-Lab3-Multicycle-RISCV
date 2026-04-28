@@ -89,7 +89,7 @@ module datapath(
 	mux2 #(32) adrmux(PC, ALUOut, AdrSrc, Adr);
     //Instruction Register  (flopenr, enabled by IRWrite)
 	flopenr #(32) instreg(clk, reset, IRWrite, ReadData, Instr);
-    //OldPC register  (plain flopr, always captures PC)
+    //OldPC register
 	flopenr #(32) oldpcreg(clk, reset,IRWrite, PC, OldPC);
 	//Register File
 	regfile rf(clk, RegWrite, Instr[19:15], Instr[24:20], 
